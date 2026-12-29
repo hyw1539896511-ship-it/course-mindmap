@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>课程 · 知识点版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:white;color:#202020;font-family:"Microsoft YaHei","PingFang SC",sans-serif}svg{display:block;width:100vw;height:100dvh;touch-action:none;user-select:none;cursor:grab}svg:active{cursor:grabbing}path{fill:none;stroke-linecap:round}text{fill:currentColor}g[role]{cursor:pointer;outline:none}g[role]:hover .label,g[role]:focus-visible .label{font-weight:700;text-decoration:underline;text-underline-offset:5px}g:focus-visible rect{stroke:#444;stroke-dasharray:3 3}select{position:fixed;z-index:1;left:14px;top:10px;padding:4px 3px;font:14px "Microsoft YaHei",sans-serif;color:#333;background:#fff;border:none;cursor:pointer}svg{padding-top:32px}body{overflow:hidden}
+dialog{position:fixed;inset:0;overscroll-behavior:none;overflow:hidden;margin:0;padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#fff;color:#282828;user-select:none;touch-action:none}
+dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) 38px}
+dialog::backdrop{background:#fff}
+#stage{position:relative;overflow:hidden;cursor:grab;outline:none;touch-action:none}
+#stage.held{cursor:grabbing}
+#stage img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;transform-origin:center;will-change:transform}
+nav{display:flex;align-items:center;justify-content:center;gap:10px;font-size:13px;white-space:nowrap;color:#555;font-variant-numeric:tabular-nums;padding-inline:8px}
+nav button{font:inherit;font-size:25px;line-height:28px;color:#333;background:transparent;border:0;cursor:pointer;min-width:34px;height:33px;padding:0}
+nav button:hover:enabled{background:#f3f3f3}
+nav button:focus-visible{outline:1px solid #888;outline-offset:-2px}
+nav button:disabled{color:#bbb;cursor:default}
+#info{overflow:hidden;text-overflow:ellipsis}
+#fit{min-width:50px;font-size:13px}
+.esc{color:#666}
+@media(max-width:620px){nav{gap:3px;font-size:12px}.esc{display:none}}
+
+</style></head><body>
+<select aria-label="选择章节"></select>
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="课程思维导图"><g id="map"></g></svg>
+<dialog aria-label="滚轮翻页，Ctrl 加滚轮缩放，左键拖动，单击或按 Esc 返回导图">
+<div id="stage" tabindex="-1"><img alt="" draggable="false"></div>
+<nav aria-label="原页翻阅">
+<button type="button" id="before" aria-label="上一页" title="上一页（←）">‹</button>
+<span id="info" aria-live="polite"></span>
+<button type="button" id="after" aria-label="下一页" title="下一页（→）">›</button>
+<button type="button" id="fit" aria-label="恢复整页" title="恢复整页（0）">100%</button><span class="esc">Esc 返回</span></nav></dialog>
+<script>
+const {course,chapters,hwCounts,homePages}=__MAP_DATA__;
+const picker=document.querySelector('select');
+for(const [id,c] of Object.entries(chapters))picker.add(new Option('第 '+id+' 章　'+c.title,id));
+const svg=document.querySelector('svg'), map=document.querySelector('#map'), modal=document.querySelector('dialog'), img=modal.querySelector('img');
+function pageLabel(ids){const ranges=[];let a=ids[0],b=a;
+ for(const p of ids.slice(1)){if(p!==b+1){ranges.push(a===b?String(a):a+'–'+b);a=p}b=p}
+ ranges.push(a===b?String(a):a+'–'+b);return ranges.join('、')}
+const entries=(obj,depth=1)=>Object.entries(obj).map(([name,v])=>{
+ const leaf=Array.isArray(v)||v.hw;
+ return {name,depth,open:depth===1&&!leaf,...(v.hw?{page:v.page,range:v.range,hw:v.hw}:leaf?{page:v[0],range:pageLabel(v),ids:v}:{children:entries(v,depth+1)})}
+});
+let trees,chapter,title,page=1,scale=1,tx=0,ty=0,drag;
+function choose(){
+ chapter=picker.value;const c=chapters[chapter];title=c.title;trees=c.tree.map(s=>entries(s));drag=null;
+ document.title=course+' · 第 '+chapter+' 章 · '+title;
+ svg.setAttribute('aria-label',document.title+'思维导图');
+ reset();draw(true)
+}
+picker.addEventListener('change',choose);
+const stage=document.getElementById('stage'),info=document.getElementById('info'),before=document.getElementById('before'),after=document.getElementById('after'),fit=document.getElementById('fit');
+let docId,maxPage,zoom=1,dx=0,dy=0,pan=null,question='',token=0;
+let wheelSum=0,lastWheel=0,lastTurn=-Infinity,turnDir=0,wasDrag=false;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function paint(){
+ const w=stage.clientWidth,h=stage.clientHeight,r=img.naturalWidth/img.naturalHeight||1;
+ const limX=(w+Math.min(w,h*r)*zoom)/2,limY=(h+Math.min(h,w/r)*zoom)/2;
+ dx=clamp(dx,Math.min(0,55-limX),Math.max(0,limX-55));dy=clamp(dy,Math.min(0,55-limY),Math.max(0,limY-55));
+ img.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale('+zoom+')';
+ fit.textContent=Math.round(zoom*100)+'%';
+}
+function fitImage(){pan=null;zoom=1;dx=dy=0;paint()}
+function show(n){
+ wheelSum=lastWheel=turnDir=0;lastTurn=-Infinity;wasDrag=false;
+ docId=n.hw?'H'+n.hw.split('.')[0]:chapter;question=n.hw?n.name:'';
+ maxPage=n.hw?hwCounts[docId]:chapters[chapter].count;
+ if(!modal.open)modal.showModal();stage.focus({preventScroll:true});fitImage();loadPage(n.page)
+}
+function step(dir){
+ if(question)return loadPage(page+dir);
+ const list=chapters[chapter].order;
+ loadPage(list[list.indexOf(page)+dir])
+}
+function loadPage(p){
+ if(!Number.isInteger(p)||p<1||p>maxPage)return;
+ page=p;const ticket=++token,key='p'+docId+'_'+page;
+ const desc=question?(homePages[question].includes(p)?question:'作业 '+docId.slice(1)):('第 '+chapter+' 章　'+chapters[chapter].at[p]);
+ info.textContent=desc+'　'+p+' / '+maxPage;
+ img.alt=info.textContent;before.disabled=p===(question?1:chapters[chapter].order[0]);after.disabled=p===(question?maxPage:chapters[chapter].order.at(-1));
+ function load(){
+  if(ticket!==token)return;
+  const data=document.getElementById(key);
+  if(!data||!data.textContent){if(document.readyState==='loading'){setTimeout(load,80);return}info.textContent='未能加载第 '+p+' 页';return}
+  img.src='data:image/webp;base64,'+data.textContent;
+ }
+ load()
+}
+img.onload=paint;
+before.onclick=()=>step(-1);after.onclick=()=>step(1);fit.onclick=fitImage;
+modal.addEventListener('close',()=>{if(modal.open)return;token++;pan=null;stage.classList.remove('held');img.removeAttribute('src')});
+modal.addEventListener('cancel',e=>{e.preventDefault();modal.close()});
+modal.addEventListener('wheel',e=>{
+ e.preventDefault();e.stopPropagation();if(!e.deltaY)return;
+ const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?400:1);
+ if(pan)wasDrag=true;
+ if(!e.ctrlKey){
+  const now=performance.now(),dir=Math.sign(delta);
+  if(now-lastWheel>140||Math.sign(wheelSum)!==dir)wheelSum=0;
+  lastWheel=now;
+  if(Math.abs(delta)<80&&dir===turnDir&&now-lastTurn<115)return;
+  wheelSum+=delta;
+  if(Math.abs(wheelSum)<32)return;
+  wheelSum=0;lastTurn=now;turnDir=dir;step(dir);return;
+ }
+ wheelSum=turnDir=0;
+ const rect=stage.getBoundingClientRect();
+ const x=e.clientX-rect.left-rect.width/2,y=e.clientY-rect.top-rect.height/2;
+ const z=clamp(zoom*Math.exp(-clamp(delta,-400,400)*.0017),.2,12);
+ dx=x-(x-dx)*z/zoom;dy=y-(y-dy)*z/zoom;zoom=z;paint();
+ if(pan){pan.x=e.clientX;pan.y=e.clientY}
+},{passive:false});
+stage.onpointerdown=e=>{
+ if(e.button!==0||!e.isPrimary)return;e.preventDefault();
+ wasDrag=false;
+ stage.setPointerCapture(e.pointerId);pan={id:e.pointerId,x:e.clientX,y:e.clientY};stage.classList.add('held')
+};
+stage.onpointermove=e=>{
+ if(!pan||pan.id!==e.pointerId)return;
+ if(!wasDrag&&Math.hypot(e.clientX-pan.x,e.clientY-pan.y)<5)return;
+ wasDrag=true;
+ dx+=e.clientX-pan.x;dy+=e.clientY-pan.y;pan.x=e.clientX;pan.y=e.clientY;paint()
+};
+stage.onpointerup=stage.onpointercancel=stage.onlostpointercapture=()=>{pan=null;stage.classList.remove('held')};
+stage.onclick=e=>{if(e.button===0&&!wasDrag&&modal.open)modal.close()};
+window.addEventListener('resize',()=>{if(modal.open)paint()});
+document.addEventListener('keydown',e=>{
+ if(!modal.open){if(e.key==='Escape')reset();return}
+ if(e.key==='Escape'){e.preventDefault();modal.close();return}
+ if(['ArrowRight','ArrowDown','PageDown'].includes(e.key))step(1);
+ else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))step(-1);
+ else if(e.key==='Home')loadPage(question?1:chapters[chapter].order[0]);else if(e.key==='End')loadPage(question?maxPage:chapters[chapter].order.at(-1));
+ else if(e.key==='0')fitImage();else return;
+ e.preventDefault()
+});
+
+function el(parent,tag,attr={},text){let n=document.createElementNS(svg.namespaceURI,tag);for(const k in attr)n.setAttribute(k,attr[k]);if(text!=null)n.textContent=text;parent.append(n);return n}
+function button(parent,n,fn){let g=el(parent,'g',{role:'button',tabindex:0,'aria-label':n.name+(n.page?'，第'+n.range+'页':''),...(n.children?{'aria-expanded':n.open}:{})});g.onclick=e=>{if(!drag?.moved||!e.detail)fn()};g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();fn()}};n.g=g;return g}
+function size(n){n.h=n.open?n.children.reduce((a,b)=>a+size(b),0):46;return n.h}
+function reset(){tx=ty=0;move()}
+function move(){map.setAttribute('transform',`translate(${tx} ${ty}) scale(${scale})`)}
+function draw(initial=false){map.replaceChildren();let lines=el(map,'g'),nodes=el(map,'g');let left=0,right=0,half=0;
+function put(n,s,x,y,px,py){let first=n.depth===1,fs=first?24:19,w=fs*Array.from(n.name).reduce((a,c)=>a+(c.charCodeAt(0)<128 ? 0.65 : 1),0)+22,end=x+w,pad=n.page?Math.max(32,n.range.length*8+18):11,ex=end+pad,mid=(x+px)/2;
+ let curve=first?`M0 0 C${s*97} ${y*.22} ${s*(x-96)} ${y} ${s*x} ${y}`:`M${s*px} ${py} C${s*mid} ${py} ${s*mid} ${y} ${s*x} ${y}`;
+ el(lines,'path',{d:curve+` H${s*end}`,stroke:first?'#393939':'#9b9b9b','stroke-width':first?2.4:1.25});
+ let g=button(nodes,n,()=>{if(n.page)return show(n);n.open=!n.open;draw();
+ const nextY=Number(n.g.querySelector('circle').getAttribute('cy'));
+ ty+=(y-nextY)*scale;move();n.g.focus({preventScroll:true})});
+ el(g,'rect',{x:s>0?x-6:-ex-6,y:y-fs-11,width:ex-x+12,height:fs+21,fill:'transparent'});
+ el(g,'text',{class:'label',x:s*(x+w/2),y:y-9,'text-anchor':'middle','font-size':fs,'font-weight':first?700:500},n.name);
+ if(n.page)el(g,'text',{x:s*(end+pad/2),y:y-9,'text-anchor':'middle','font-size':13,style:'fill:#666'},n.range);
+ else {el(g,'circle',{cx:s*end,cy:y,r:8,fill:'white',stroke:'#666','stroke-width':1.3});el(g,'path',{d:`M${s*end-3.6} ${y}h7.2`+(n.open?'':`M${s*end} ${y-3.6}v7.2`),stroke:'#444','stroke-width':1.4})}
+ if(s<0)left=Math.max(left,ex);else right=Math.max(right,ex);half=Math.max(half,Math.abs(y)+36);
+ if(n.open){let start=y-n.h/2;for(const c of n.children){put(c,s,end+(first?61:55),start+c.h/2,end,y);start+=c.h}}
+}
+ trees.forEach((group,i)=>{
+  if(!group.length)return;
+  group.forEach(size);if(group.length===1){put(group[0],i?1:-1,155,0,0,0);return}const gap=group.length===2?55:35;
+  const span=group.reduce((sum,n)=>sum+n.h,0)+gap*(group.length-1);
+  const extra=Math.max(0, (445-span)/(group.length-1));
+  let y=-Math.max(445,span)/2;
+  group.forEach((n,k)=>{let cy=y+n.h/2;put(n,i?1:-1,group.length===2?155:k===1?181:139,cy,0,0);y+=n.h+gap+extra})
+ });
+ const center=button(nodes,{name:title+'，恢复初始导图'},()=>{function init(n){n.open=n.depth===1&&!n.page;n.children?.forEach(init)}trees.flat().forEach(init);reset();draw()});
+ const words=chapters[chapter].center,split=words.length>1;
+ el(center,'circle',{r:68,fill:'#fff',stroke:'#252525','stroke-width':2.6});
+ el(center,'text',{y:split?-30:-16,'text-anchor':'middle','font-size':15,style:'fill:#666'},'第 '+chapter+' 章');
+ for(const [i,line] of words.entries()){
+  const fs=split?22:34;
+  const label=el(center,'text',{class:'label',y:split?2+i*29:26,'text-anchor':'middle','font-size':fs,'font-weight':700},line);
+  const width=label.getComputedTextLength();
+  if(width>107)label.setAttribute('font-size',fs*107/width)
+ }
+ if(initial){
+  const x=Math.max(754,left+25,right+25),y=Math.max(352,half+25);
+  svg.setAttribute('viewBox',[-x,-y,2*x,2*y].join(' '))
+ }
+}
+const point=e=>new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+svg.addEventListener('wheel',e=>{e.preventDefault();let p=point(e),z=Math.min(5,Math.max(.1,scale*Math.exp(-e.deltaY*.0012)));tx=p.x-(p.x-tx)*z/scale;ty=p.y-(p.y-ty)*z/scale;scale=z;move()},{passive:false});
+svg.onpointerdown=e=>{if(e.button!==0)return;drag={start:point(e),x:tx,y:ty,id:e.pointerId}};
+svg.onpointermove=e=>{if(!drag||!e.buttons||drag.id!==e.pointerId)return;let p=point(e),dx=p.x-drag.start.x,dy=p.y-drag.start.y;if(Math.hypot(dx,dy)>5||drag.moved){drag.moved=true;svg.setPointerCapture(e.pointerId);tx=drag.x+dx;ty=drag.y+dy;move()}};
+svg.onpointercancel=()=>drag=null;if(Object.hasOwn(chapters,location.hash.slice(1)))picker.value=location.hash.slice(1);choose();
+</script>__PAGE_DATA__
+</body></html>
