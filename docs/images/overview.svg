@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-label="生物统计方法 · 第 14 章 · 组学数据分析思维导图" viewBox="-648 -310 1330 600" width="1330" height="600" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" fill="#202020">
+<rect x="-648" y="-310" width="1330" height="600" fill="#fff"/>
+<g>
+<g>
+<path d="M0 0 C-97 -43.12 -43 -196 -139 -196 H-257" stroke="#393939" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M-257 -196 C-287.5 -196 -287.5 -242 -318 -242 H-511" stroke="#9b9b9b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+<path d="M-257 -196 C-287.5 -196 -287.5 -196 -318 -196 H-530" stroke="#9b9b9b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+<path d="M-257 -196 C-287.5 -196 -287.5 -150 -318 -150 H-511" stroke="#9b9b9b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+<path d="M0 0 C-97 -5.06 -85 -23 -181 -23 H-275" stroke="#393939" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M-275 -23 C-305.5 -23 -305.5 -69 -336 -69 H-510" stroke="#9b9b9b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+<path d="M-275 -23 C-305.5 -23 -305.5 -23 -336 -23 H-548" stroke="#9b9b9b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+<path d="M-275 -23 C-305.5 -23 -305.5 23 -336 23 H-453" stroke="#9b9b9b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+<path d="M0 0 C-97 38.06 -43 173 -139 173 H-257" stroke="#393939" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M-257 173 C-287.5 173 -287.5 104 -318 104 H-511" stroke="#9b9b9b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+<path d="M-257 173 C-287.5 173 -287.5 150 -318 150 H-495.8" stroke="#9b9b9b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+<path d="M-257 173 C-287.5 173 -287.5 196 -318 196 H-530" stroke="#9b9b9b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+<path d="M-257 173 C-287.5 173 -287.5 242 -318 242 H-511" stroke="#9b9b9b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+<path d="M0 0 C97 -33 43 -150 139 -150 H281" stroke="#393939" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M281 -150 C311.5 -150 311.5 -219 342 -219 H554" stroke="#9b9b9b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+<path d="M281 -150 C311.5 -150 311.5 -173 342 -173 H459" stroke="#9b9b9b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+<path d="M281 -150 C311.5 -150 311.5 -127 342 -127 H464.7" stroke="#9b9b9b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+<path d="M281 -150 C311.5 -150 311.5 -81 342 -81 H440" stroke="#9b9b9b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+<path d="M0 0 C97 10.12 85 46 181 46 H323" stroke="#393939" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M323 46 C353.5 46 353.5 0 384 0 H558" stroke="#9b9b9b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+<path d="M323 46 C353.5 46 353.5 46 384 46 H581.75" stroke="#9b9b9b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+<path d="M323 46 C353.5 46 353.5 92 384 92 H519.05" stroke="#9b9b9b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+<path d="M0 0 C97 43.12 43 196 139 196 H257" stroke="#393939" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<path d="M257 196 C287.5 196 287.5 173 318 173 H568" stroke="#9b9b9b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+<path d="M257 196 C287.5 196 287.5 219 318 219 H530" stroke="#9b9b9b" stroke-width="1.25" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+<g>
+<text class="label" x="-198" y="-205" text-anchor="middle" font-size="24" font-weight="700">表达数据</text>
+<circle cx="-257" cy="-196" r="8" fill="white" stroke="#666" stroke-width="1.3"/>
+<path d="M-260.6 -196h7.2" stroke="#444" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+<text class="label" x="-414.5" y="-251" text-anchor="middle" font-size="19" font-weight="500">中心法则与组学层次</text>
+<text x="-532" y="-251" text-anchor="middle" font-size="13" style="fill:#666">1–6</text>
+</g>
+<g>
+<text class="label" x="-424" y="-205" text-anchor="middle" font-size="19" font-weight="500">芯片、测序与质谱矩阵</text>
+<text x="-555" y="-205" text-anchor="middle" font-size="13" style="fill:#666">7–11</text>
+</g>
+<g>
+<text class="label" x="-414.5" y="-159" text-anchor="middle" font-size="19" font-weight="500">表达比值与对数变换</text>
+<text x="-540" y="-159" text-anchor="middle" font-size="13" style="fill:#666">12–15</text>
+</g>
+<g>
+<text class="label" x="-228" y="-32" text-anchor="middle" font-size="24" font-weight="700">归一化</text>
+<circle cx="-275" cy="-23" r="8" fill="white" stroke="#666" stroke-width="1.3"/>
+<path d="M-278.6 -23h7.2" stroke="#444" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+<text class="label" x="-423" y="-78" text-anchor="middle" font-size="19" font-weight="500">芯片分位数归一化</text>
+<circle cx="-510" cy="-69" r="8" fill="white" stroke="#666" stroke-width="1.3"/>
+<path d="M-513.6 -69h7.2M-510 -72.6v7.2" stroke="#444" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+<text class="label" x="-442" y="-32" text-anchor="middle" font-size="19" font-weight="500">测序计数与负二项分布</text>
+<text x="-577" y="-32" text-anchor="middle" font-size="13" style="fill:#666">28–29</text>
+</g>
+<g>
+<text class="label" x="-394.5" y="14" text-anchor="middle" font-size="19" font-weight="500">表达量度量</text>
+<circle cx="-453" cy="23" r="8" fill="white" stroke="#666" stroke-width="1.3"/>
+<path d="M-456.6 23h7.2M-453 19.4v7.2" stroke="#444" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+<text class="label" x="-198" y="164" text-anchor="middle" font-size="24" font-weight="700">差异表达</text>
+<circle cx="-257" cy="173" r="8" fill="white" stroke="#666" stroke-width="1.3"/>
+<path d="M-260.6 173h7.2" stroke="#444" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+<text class="label" x="-414.5" y="95" text-anchor="middle" font-size="19" font-weight="500">分析流程与变化倍数</text>
+<text x="-540" y="95" text-anchor="middle" font-size="13" style="fill:#666">37–40</text>
+</g>
+<g>
+<text class="label" x="-406.9" y="141" text-anchor="middle" font-size="19" font-weight="500">t 检验与 LIMMA</text>
+<text x="-524.8" y="141" text-anchor="middle" font-size="13" style="fill:#666">41–44</text>
+</g>
+<g>
+<text class="label" x="-424" y="187" text-anchor="middle" font-size="19" font-weight="500">非正态数据与计数模型</text>
+<text x="-559" y="187" text-anchor="middle" font-size="13" style="fill:#666">45–48</text>
+</g>
+<g>
+<text class="label" x="-414.5" y="233" text-anchor="middle" font-size="19" font-weight="500">多重检验与结果筛选</text>
+<text x="-540" y="233" text-anchor="middle" font-size="13" style="fill:#666">49–50</text>
+</g>
+<g>
+<text class="label" x="210" y="-159" text-anchor="middle" font-size="24" font-weight="700">降维与聚类</text>
+<circle cx="281" cy="-150" r="8" fill="white" stroke="#666" stroke-width="1.3"/>
+<path d="M277.4 -150h7.2" stroke="#444" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+<text class="label" x="448" y="-228" text-anchor="middle" font-size="19" font-weight="500">表达矩阵与相似性度量</text>
+<text x="583" y="-228" text-anchor="middle" font-size="13" style="fill:#666">51–56</text>
+</g>
+<g>
+<text class="label" x="400.5" y="-182" text-anchor="middle" font-size="19" font-weight="500">主成分分析</text>
+<circle cx="459" cy="-173" r="8" fill="white" stroke="#666" stroke-width="1.3"/>
+<path d="M455.4 -173h7.2M459 -176.6v7.2" stroke="#444" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+<text class="label" x="403.35" y="-136" text-anchor="middle" font-size="19" font-weight="500">K 均值聚类</text>
+<circle cx="464.7" cy="-127" r="8" fill="white" stroke="#666" stroke-width="1.3"/>
+<path d="M461.09999999999997 -127h7.2M464.7 -130.6v7.2" stroke="#444" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+<text class="label" x="391" y="-90" text-anchor="middle" font-size="19" font-weight="500">层次聚类</text>
+<circle cx="440" cy="-81" r="8" fill="white" stroke="#666" stroke-width="1.3"/>
+<path d="M436.4 -81h7.2M440 -84.6v7.2" stroke="#444" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+<text class="label" x="252" y="37" text-anchor="middle" font-size="24" font-weight="700">通路与注释</text>
+<circle cx="323" cy="46" r="8" fill="white" stroke="#666" stroke-width="1.3"/>
+<path d="M319.4 46h7.2" stroke="#444" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+<text class="label" x="471" y="-9" text-anchor="middle" font-size="19" font-weight="500">基因集与通路分析</text>
+<text x="587" y="-9" text-anchor="middle" font-size="13" style="fill:#666">86–90</text>
+</g>
+<g>
+<text class="label" x="482.875" y="37" text-anchor="middle" font-size="19" font-weight="500">通路数据库与 KEGG</text>
+<text x="610.75" y="37" text-anchor="middle" font-size="13" style="fill:#666">91–92</text>
+</g>
+<g>
+<text class="label" x="451.525" y="83" text-anchor="middle" font-size="19" font-weight="500">基因本体 GO</text>
+<circle cx="519.05" cy="92" r="8" fill="white" stroke="#666" stroke-width="1.3"/>
+<path d="M515.4499999999999 92h7.2M519.05 88.4v7.2" stroke="#444" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+<text class="label" x="198" y="187" text-anchor="middle" font-size="24" font-weight="700">富集分析</text>
+<circle cx="257" cy="196" r="8" fill="white" stroke="#666" stroke-width="1.3"/>
+<path d="M253.4 196h7.2" stroke="#444" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+</g>
+<g>
+<text class="label" x="443" y="164" text-anchor="middle" font-size="19" font-weight="500">过度代表分析与超几何检验</text>
+<text x="601" y="164" text-anchor="middle" font-size="13" style="fill:#666">99–103</text>
+</g>
+<g>
+<text class="label" x="424" y="210" text-anchor="middle" font-size="19" font-weight="500">多重检验、工具与局限</text>
+<text x="567" y="210" text-anchor="middle" font-size="13" style="fill:#666">104–106</text>
+</g>
+<g>
+<circle r="68" fill="#fff" stroke="#252525" stroke-width="2.6"/>
+<text y="-30" text-anchor="middle" font-size="15" style="fill:#666">第 14 章</text>
+<text class="label" y="2" text-anchor="middle" font-size="22" font-weight="700">组学数据</text>
+<text class="label" y="31" text-anchor="middle" font-size="22" font-weight="700">分析</text>
+</g>
+</g>
+</g>
+</svg>
